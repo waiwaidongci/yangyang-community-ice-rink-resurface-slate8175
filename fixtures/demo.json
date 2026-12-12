@@ -1,0 +1,294 @@
+[
+  {
+    "action": "stage-rink-calendar-caps",
+    "data": {
+      "feed": "morning-sheet",
+      "rows": [
+        {
+          "id": "cedar",
+          "edges": {
+            "birch": 120,
+            "pine": 600
+          },
+          "capacity": 24,
+          "service_from": 1796846100,
+          "service_until": 1796855400,
+          "surface": 85,
+          "buffer": 60
+        },
+        {
+          "id": "birch",
+          "edges": {},
+          "capacity": 24,
+          "service_from": 1796846100,
+          "service_until": 1796855400,
+          "surface": 85,
+          "buffer": 60
+        },
+        {
+          "id": "pine",
+          "edges": {},
+          "capacity": 24,
+          "service_from": 1796846100,
+          "service_until": 1796855400,
+          "surface": 85,
+          "buffer": 60
+        },
+        {
+          "id": "bad-rink",
+          "edges": {},
+          "capacity": 0,
+          "service_from": 1796846100,
+          "service_until": 1796855400,
+          "surface": 85,
+          "buffer": 60
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-rink-connections",
+    "data": {
+      "feed": "morning-sheet",
+      "expected_version": 0,
+      "reason": "核对过的交班清单"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "measure-ice-surface-reservations",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 1,
+      "observed_at": 1796846400,
+      "measurements": [
+        {
+          "event": "main-session",
+          "rink": "cedar",
+          "kind": "booking",
+          "start_at": 1796847400,
+          "end_at": 1796847900,
+          "people": 12
+        },
+        {
+          "event": "neighbor-service",
+          "rink": "birch",
+          "kind": "maintenance",
+          "start_at": 1796847400,
+          "end_at": 1796847700,
+          "people": 0
+        },
+        {
+          "event": "main-clean",
+          "rink": "cedar",
+          "kind": "maintenance",
+          "start_at": 1796847900,
+          "end_at": 1796848200,
+          "people": 0
+        }
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "incident_count": 0
+    }
+  },
+  {
+    "action": "rank-rink-resurface-slates",
+    "data": {
+      "request_id": "original-plan",
+      "stream": "operator-round",
+      "rink": "cedar",
+      "earliest_start": 1796848000,
+      "latest_start": 1796849200,
+      "duration": 600,
+      "max_travel": 400,
+      "group_size": 14
+    },
+    "expect": {
+      "status": "ready",
+      "revision": 1
+    }
+  },
+  {
+    "action": "measure-ice-surface-reservations",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 2,
+      "observed_at": 1796846420,
+      "measurements": [
+        {
+          "event": "main-session",
+          "rink": "cedar",
+          "kind": "booking",
+          "start_at": 1796847400,
+          "end_at": 1796847900,
+          "people": 12
+        },
+        {
+          "event": "neighbor-service",
+          "rink": "birch",
+          "kind": "maintenance",
+          "start_at": 1796847400,
+          "end_at": 1796847700,
+          "people": 0
+        },
+        {
+          "event": "main-clean",
+          "rink": "cedar",
+          "kind": "maintenance",
+          "start_at": 1796847850,
+          "end_at": 1796848200,
+          "people": 0
+        }
+      ]
+    },
+    "expect": {
+      "revision": 2,
+      "opened": 1
+    }
+  },
+  {
+    "action": "diagnose-incidents",
+    "data": {
+      "stream": "operator-round"
+    },
+    "expect": {
+      "incident_count": 1
+    }
+  },
+  {
+    "action": "release-rink-resurface-plan",
+    "data": {
+      "request_id": "original-plan",
+      "receipt": "dispatch-A",
+      "operator": "lin-team",
+      "option_id": "birch:1796848200",
+      "released_at": 1796846470
+    },
+    "error": 409
+  },
+  {
+    "action": "rank-rink-resurface-slates",
+    "data": {
+      "request_id": "blocked-plan",
+      "stream": "operator-round",
+      "rink": "cedar",
+      "earliest_start": 1796848000,
+      "latest_start": 1796849200,
+      "duration": 600,
+      "max_travel": 400,
+      "group_size": 14
+    },
+    "expect": {
+      "status": "invariant_hold",
+      "options": []
+    }
+  },
+  {
+    "action": "measure-ice-surface-reservations",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 3,
+      "observed_at": 1796846460,
+      "measurements": [
+        {
+          "event": "main-session",
+          "rink": "cedar",
+          "kind": "booking",
+          "start_at": 1796847400,
+          "end_at": 1796847900,
+          "people": 12
+        },
+        {
+          "event": "neighbor-service",
+          "rink": "birch",
+          "kind": "maintenance",
+          "start_at": 1796847400,
+          "end_at": 1796847700,
+          "people": 0
+        },
+        {
+          "event": "main-clean",
+          "rink": "cedar",
+          "kind": "maintenance",
+          "start_at": 1796847900,
+          "end_at": 1796848200,
+          "people": 0
+        }
+      ]
+    },
+    "expect": {
+      "revision": 3,
+      "closed": 1
+    }
+  },
+  {
+    "action": "compare-invariant-residuals",
+    "data": {
+      "stream": "operator-round",
+      "before": 2,
+      "after": 3
+    },
+    "expect": {
+      "changed_rule_count": 1
+    }
+  },
+  {
+    "action": "rank-rink-resurface-slates",
+    "data": {
+      "request_id": "refreshed-plan",
+      "stream": "operator-round",
+      "rink": "cedar",
+      "earliest_start": 1796848000,
+      "latest_start": 1796849200,
+      "duration": 600,
+      "max_travel": 400,
+      "group_size": 14
+    },
+    "expect": {
+      "status": "ready",
+      "revision": 3
+    }
+  },
+  {
+    "action": "release-rink-resurface-plan",
+    "data": {
+      "request_id": "refreshed-plan",
+      "receipt": "dispatch-A",
+      "operator": "lin-team",
+      "option_id": "birch:1796848200",
+      "released_at": 1796846470
+    },
+    "expect": {
+      "status": "released",
+      "revision": 3
+    }
+  },
+  {
+    "action": "inspect-release",
+    "data": {
+      "receipt": "dispatch-A"
+    },
+    "expect": {
+      "current_validity": "ready"
+    }
+  },
+  {
+    "action": "diagnose-incidents",
+    "data": {
+      "stream": "operator-round"
+    },
+    "expect": {
+      "incident_count": 0
+    }
+  }
+]

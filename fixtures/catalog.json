@@ -1,0 +1,44 @@
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "cedar",
+      "edges": {
+        "birch": 120,
+        "pine": 600
+      },
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "birch",
+      "edges": {},
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "pine",
+      "edges": {},
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "bad-rink",
+      "edges": {},
+      "capacity": 0,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    }
+  ]
+}

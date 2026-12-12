@@ -1,0 +1,126 @@
+@base = http://127.0.0.1:20009
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-rink-calendar-caps
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "cedar",
+      "edges": {
+        "birch": 120,
+        "pine": 600
+      },
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "birch",
+      "edges": {},
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "pine",
+      "edges": {},
+      "capacity": 24,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    },
+    {
+      "id": "bad-rink",
+      "edges": {},
+      "capacity": 0,
+      "service_from": 1796846100,
+      "service_until": 1796855400,
+      "surface": 85,
+      "buffer": 60
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-rink-connections
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "expected_version": 0,
+  "reason": "核对过的交班清单"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/measure-ice-surface-reservations
+Content-Type: application/json
+
+{
+  "stream": "operator-round",
+  "inventory_version": 1,
+  "revision": 1,
+  "observed_at": 1796846400,
+  "measurements": [
+    {
+      "event": "main-session",
+      "rink": "cedar",
+      "kind": "booking",
+      "start_at": 1796847400,
+      "end_at": 1796847900,
+      "people": 12
+    },
+    {
+      "event": "neighbor-service",
+      "rink": "birch",
+      "kind": "maintenance",
+      "start_at": 1796847400,
+      "end_at": 1796847700,
+      "people": 0
+    },
+    {
+      "event": "main-clean",
+      "rink": "cedar",
+      "kind": "maintenance",
+      "start_at": 1796847900,
+      "end_at": 1796848200,
+      "people": 0
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/rank-rink-resurface-slates
+Content-Type: application/json
+
+{
+  "request_id": "original-plan",
+  "stream": "operator-round",
+  "rink": "cedar",
+  "earliest_start": 1796848000,
+  "latest_start": 1796849200,
+  "duration": 600,
+  "max_travel": 400,
+  "group_size": 14
+}
