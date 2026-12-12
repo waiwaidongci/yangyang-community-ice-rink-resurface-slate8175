@@ -1,0 +1,73 @@
+[
+  {
+    "action": "configure-route-sign-case",
+    "data": {
+      "case_id": "shanwan-canonical",
+      "graph": {
+        "A": {"B": 120, "D": 180, "C": 30, "E": 60},
+        "B": {"D": 60, "C": 60},
+        "C": {"D": 60},
+        "E": {"B": 30},
+        "D": {}
+      },
+      "trip_count": 4,
+      "interval_seconds": 30,
+      "opens_after_first_departure": 180,
+      "time_limit_seconds": 240,
+      "group_size": 4,
+      "current_signs": {"A": "B", "B": "D", "C": "D", "E": "B"},
+      "target_signs": {"A": "E", "B": "C", "C": "D", "E": "B"}
+    },
+    "expect": {"case_id": "shanwan-canonical", "configured": true}
+  },
+  {
+    "action": "query-route-trips",
+    "data": {"case_id": "shanwan-canonical"},
+    "expect": {"feasible_count": 4, "total_trips": 4}
+  },
+  {
+    "action": "query-route-trips",
+    "data": {"case_id": "shanwan-canonical", "capacity": 16, "reserved_people": 8, "group_size": 8},
+    "expect": {"feasible_count": 4}
+  },
+  {
+    "action": "plan-route-sign-changes",
+    "data": {"case_id": "shanwan-canonical", "order_id": "canonical-sign-order"},
+    "expect": {"status": "planned", "best_turns": 2, "best_longest_seconds": 210}
+  },
+  {
+    "action": "sign-route-ticket",
+    "data": {
+      "case_id": "shanwan-canonical",
+      "ticket_id": "CANONICAL-LEAD-4",
+      "trip_number": 4,
+      "leader": "leader-lin"
+    },
+    "expect": {"ticket_id": "CANONICAL-LEAD-4", "travel_seconds": 180}
+  },
+  {
+    "action": "report-route-passage",
+    "data": {"ticket_id": "CANONICAL-LEAD-4", "rink": "B"},
+    "expect": {"recorded": true, "passed_rinks": ["A", "B"]}
+  },
+  {
+    "action": "confirm-route-sign-turn",
+    "data": {"case_id": "shanwan-canonical", "order_id": "canonical-sign-order", "step": 1},
+    "expect": {"confirmed": true}
+  },
+  {
+    "action": "confirm-route-sign-turn",
+    "data": {"case_id": "shanwan-canonical", "order_id": "canonical-sign-order", "step": 2},
+    "expect": {"confirmed": true, "order_completed": true}
+  },
+  {
+    "action": "read-route-ticket",
+    "data": {"ticket_id": "CANONICAL-LEAD-4"},
+    "expect": {"ticket_id": "CANONICAL-LEAD-4", "travel_seconds": 180}
+  },
+  {
+    "action": "query-route-trips",
+    "data": {"case_id": "shanwan-canonical"},
+    "expect": {"feasible_count": 4}
+  }
+]

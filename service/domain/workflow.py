@@ -1,6 +1,7 @@
 """Connect measured operation evidence to incident reports and live decisions."""
 from . import diagnostics, dispatches, inventory, observations
 from . import rink_alternatives as rules
+from . import route_signs
 
 
 def configure(db):
@@ -8,6 +9,7 @@ def configure(db):
     observations.configure(db)
     diagnostics.configure(db)
     dispatches.configure(db)
+    route_signs.configure(db)
 
 
 def stage(db, data):
@@ -42,6 +44,11 @@ ACTIONS = {
     "inspect-release": dispatches.receipt_detail,
     "list-releases": dispatches.release_history,
     **getattr(rules, "ACTIONS", {}),
+    **route_signs.ACTIONS,
 }
 
 REPLAY_ACTIONS = set()
+
+# Route ticket/query reads are immutable-snapshot reads and bypass the generic
+# write transaction/audit path used by mutating actions.
+READONLY_ACTIONS = set(route_signs.READONLY_ACTIONS)
